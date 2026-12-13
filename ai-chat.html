@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>chat gpt</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: Tahoma, sans-serif; background: #0f172a;
+  color: white; min-height: 100vh; display: flex; justify-content: center;
+  align-items: center; padding: 15px;
+}
+.chat-container {
+  width: 100%; max-width: 700px; height: 85vh; min-height: 500px;
+  background: #1e293b; border-radius: 20px; display: flex;
+  flex-direction: column; overflow: hidden; box-shadow: 0 15px 50px #0005;
+}
+header { background: #263449; padding: 20px; text-align: center; }
+header h2 { margin: 0 0 10px; }
+#status { color: #cbd5e1; font-size: 13px; line-height: 1.8; }
+#progress { width: 100%; height: 6px; margin-top: 10px; accent-color: #3b82f6; }
+.messages {
+  flex: 1; padding: 20px; overflow-y: auto; display: flex;
+  flex-direction: column; gap: 15px;
+}
+.message {
+  max-width: 85%; padding: 13px 16px; border-radius: 14px;
+  line-height: 2; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.bot { background: #334155; align-self: flex-start; }
+.user { background: #2563eb; align-self: flex-end; }
+.controls { padding: 15px; background: #263449; }
+button {
+  border: none; padding: 13px 18px; border-radius: 10px;
+  background: #2563eb; color: white; font-family: inherit; cursor: pointer;
+}
+button:disabled { opacity: .5; cursor: not-allowed; }
+#loadBtn { width: 100%; margin-bottom: 12px; }
+.input-area { display: flex; gap: 10px; }
+input {
+  flex: 1; min-width: 0; padding: 13px; border: none; outline: none;
+  border-radius: 10px; font-family: inherit; background: white; color: #111827;
+}
+@media(max-width: 500px) {
+  .chat-container { height: 90vh; }
+  .message { max-width: 95%; }
+}
+</style>
+</head>
+<body>
+<div class="chat-container">
+  <header>
+    <h2>🤖 دستیار هوشمند من</h2>
+    <div id="status">برای شروع، روی دکمه راه‌اندازی کلیک کن.</div>
+    <progress id="progress" value="0" max="100" hidden></progress>
+  </header>
+
+  <div class="messages" id="messages">
+    <div class="message bot">سلام! 👋 من دستیار هوشمند شما هستم. برای شروع، دکمه راه‌اندازی را بزن.</div>
+  </div>
+
+  <div class="controls">
+    <button id="loadBtn">🚀 راه‌اندازی هوش مصنوعی</button>
+    <div class="input-area">
+      <input id="userInput" type="text" placeholder="پیامت رو بنویس..." disabled>
+      <button id="sendBtn" disabled>ارسال</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>
